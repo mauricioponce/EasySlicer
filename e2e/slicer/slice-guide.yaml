@@ -1,0 +1,37 @@
+appId: com.easyslicer
+name: Dividir con la guía (AC-1..AC-13)
+---
+- launchApp:
+    clearState: true
+    permissions:
+      camera: allow
+- assertVisible: "Easy Slicer"
+- assertVisible: "Round · 45° per slice"
+- assertVisible: "Aligned · 8 slices"
+
+# AC-4: stepper
+- tapOn: "Increase slices"
+- assertVisible: "Aligned · 9 slices"
+- tapOn: "Decrease slices"
+- tapOn: "Decrease slices"
+- assertVisible: "Aligned · 7 slices"
+- assertVisible: "Round · 51.4° per slice"
+
+# AC-5: atajos
+- tapOn: "12"
+- assertVisible: "Aligned · 12 slices"
+
+# AC-9/10: Square
+- tapOn: "Square"
+- assertVisible: "Square · 4×3 grid"
+- assertVisible: "Aligned · 12 squares"
+
+# AC-11/12: rotar conserva forma y N
+- tapOn: "Rotate guide clockwise"
+- tapOn: "Rotate guide counter-clockwise"
+- assertVisible: "Aligned · 12 squares"
+
+# AC-13: reiniciar
+- tapOn: "Reset guide"
+- assertVisible: "Round · 45° per slice"
+- assertVisible: "Aligned · 8 slices"
