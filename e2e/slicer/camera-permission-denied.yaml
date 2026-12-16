@@ -1,0 +1,12 @@
+appId: com.easyslicer
+name: Permiso de cámara denegado (AC-15..AC-17)
+---
+- launchApp:
+    clearState: true
+    permissions:
+      camera: deny
+- assertVisible: "Camera access needed"
+- assertNotVisible: "Aligned · 8 slices"
+# Tras denegar por el sistema, la app ofrece reintentar o abrir ajustes según el caso.
+- assertVisible:
+    text: "(Try again|Open settings)"

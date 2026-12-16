@@ -1,0 +1,444 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Easy Slicer — AR Camera</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'ink': '#1F2937',
+        'soft-linen': '#F9F6F0',
+        'light-primary': '#903F00',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#B45309',
+        'light-on-primary-container': '#FFF1EB',
+        'light-secondary': '#555F6F',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D6E0F3',
+        'light-on-secondary-container': '#1F2937',
+        'light-tertiary': '#005998',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#0072C0',
+        'light-on-tertiary-container': '#EEF3FF',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#F9F6F0',
+        'light-on-background': '#1C1C18',
+        'light-surface': '#FCF9F3',
+        'light-surface-dim': '#DCDAD4',
+        'light-surface-bright': '#FCF9F3',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F6F3ED',
+        'light-surface-container': '#F0EEE8',
+        'light-surface-container-high': '#EBE8E2',
+        'light-surface-container-highest': '#E5E2DC',
+        'light-on-surface': '#1C1C18',
+        'light-surface-variant': '#FADDCE',
+        'light-on-surface-variant': '#564338',
+        'light-outline': '#897267',
+        'light-outline-variant': '#DDC1B3',
+        'light-inverse-surface': '#31312D',
+        'light-inverse-on-surface': '#F3F0EA',
+        'light-inverse-primary': '#FFB68E',
+        'dark-primary': '#FFB68E',
+        'dark-on-primary': '#532200',
+        'dark-primary-container': '#B45309',
+        'dark-on-primary-container': '#FFF1EB',
+        'dark-secondary': '#BDC7D9',
+        'dark-on-secondary': '#27313F',
+        'dark-secondary-container': '#404A59',
+        'dark-on-secondary-container': '#EAF1FF',
+        'dark-tertiary': '#9FCAFF',
+        'dark-on-tertiary': '#003259',
+        'dark-tertiary-container': '#0072C0',
+        'dark-on-tertiary-container': '#EEF3FF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#131410',
+        'dark-on-background': '#E5E2DC',
+        'dark-surface': '#131410',
+        'dark-surface-dim': '#131410',
+        'dark-surface-bright': '#3A3935',
+        'dark-surface-container-lowest': '#0E0E0B',
+        'dark-surface-container-low': '#1C1C18',
+        'dark-surface-container': '#20201C',
+        'dark-surface-container-high': '#2A2A26',
+        'dark-surface-container-highest': '#353531',
+        'dark-on-surface': '#E5E2DC',
+        'dark-surface-variant': '#564338',
+        'dark-on-surface-variant': '#DDC1B3',
+        'dark-outline': '#A48C7F',
+        'dark-outline-variant': '#564338',
+        'dark-inverse-surface': '#E5E2DC',
+        'dark-inverse-on-surface': '#31312D',
+        'dark-inverse-primary': '#9B4500',
+      },
+      borderRadius: {
+        'xs': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '20px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Hanken Grotesk"', 'sans-serif'],
+        'body': ['"Hanken Grotesk"', 'sans-serif'],
+        'label': ['"Hanken Grotesk"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-lg': ['20px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'guide-morph': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'guide-morph': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'guide-morph': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&amp;family=Hanken+Grotesk:wght@400;500;600&amp;family=JetBrains+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+    input[type="number"] {
+      -moz-appearance: textfield;
+    }
+  </style>
+</head>
+<body class="bg-light-background text-light-on-background font-body antialiased">
+  <div class="min-h-[884px] flex flex-col max-w-md mx-auto bg-light-background" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="px-page-margin pt-gutter-lg pb-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div>
+        <h1 id="ar-title" data-design-text-token="title-lg" class="font-headline text-title-lg text-light-on-surface leading-tight">
+          14&#34; Family Pizza
+        </h1>
+        <p id="ar-meta" data-design-text-token="mono-sm" class="font-mono text-mono-sm tabular-nums text-light-on-surface-variant">
+          Round · 45° per slice
+        </p>
+      </div>
+
+      <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" id="flashBtn" aria-label="Toggle flashlight" aria-pressed="false" class="inline-flex items-center justify-center w-10 h-10 bg-light-surface-container-lowest text-light-on-surface border-2 border-ink rounded transition-colors duration-state-change ease-state-change hover:bg-light-surface-container focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">
+        <span id="flashIcon" class="material-symbols-outlined text-title-lg" aria-hidden="true">flashlight_off</span>
+      </button>
+    </header>
+
+    <!-- Live AR Camera Viewfinder -->
+    <main class="flex-1 px-page-margin pb-gutter-md flex flex-col gap-gutter-md">
+      <section aria-label="Live AR camera viewfinder" class="relative flex-1 min-h-[380px] border-2 border-ink rounded overflow-hidden bg-light-surface-container-high">
+        <!-- Camera Feed Photo -->
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrCBkBvDr70m-lgsq1Kwal1KHszSfw368S8gwXLltGPwDDtBUwrw1oYvy-lRS6Ndf_8hl_OC089igAoeJubjxDE_rubqKoL_GUeSzMG7U-KR2XYrkKCQhZxmMAavSdOcUEekC4sqxBPc3N53CfDbP9506q6P-BxUnVmFLtCsVhv9Tf7XIbgHG3jSmGNJa4nnBCu3Jhc_KZTdjBHv9k_J317-vtQgvJncg6Vd5LR0z7hCP0fDALhKUf8" alt="Top-down view of a 14-inch Margherita pizza on a wooden board" class="absolute inset-0 w-full h-full object-cover">
+
+        <!-- Corner Reticle Brackets -->
+        <div class="absolute inset-3 pointer-events-none" aria-hidden="true">
+          <div class="absolute top-0 left-0 w-5 h-5 border-t-2 border-l-2 border-light-surface-container-lowest"></div>
+          <div class="absolute top-0 right-0 w-5 h-5 border-t-2 border-r-2 border-light-surface-container-lowest"></div>
+          <div class="absolute bottom-0 left-0 w-5 h-5 border-b-2 border-l-2 border-light-surface-container-lowest"></div>
+          <div class="absolute bottom-0 right-0 w-5 h-5 border-b-2 border-r-2 border-light-surface-container-lowest"></div>
+        </div>
+
+        <!-- Status Pill (Top Left) -->
+        <div class="absolute top-3 left-3 z-10 inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs bg-light-surface-container-lowest border-2 border-ink rounded-full">
+          <span id="statusDot" class="w-2.5 h-2.5 rounded-full bg-light-primary border border-ink" aria-hidden="true"></span>
+          <span id="statusLabel" data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface tabular-nums">
+            Aligned · 8 slices
+          </span>
+        </div>
+
+        <!-- AR Overlay SVG -->
+        <div class="absolute inset-0 flex items-center justify-center p-gutter-lg pointer-events-none">
+          <svg id="ar-overlay-svg" viewBox="0 0 260 260" class="w-full max-w-[260px] h-auto transition-transform duration-guide-morph ease-guide-morph" role="img" aria-label="AR equal slice guide overlay">
+            <!-- Dynamic AR cut lines -->
+          </svg>
+        </div>
+
+        <!-- Rotate Overlay Controls (Bottom Right of Viewfinder) -->
+        <div class="absolute bottom-3 right-3 z-10 flex items-center gap-gutter-xs">
+          <button type="button" id="rotateLeftBtn" aria-label="Rotate guide counter-clockwise" class="inline-flex items-center justify-center w-9 h-9 bg-light-surface-container-lowest text-light-on-surface border-2 border-ink rounded transition-colors duration-state-change hover:bg-light-surface-variant focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">rotate_left</span>
+          </button>
+          <button type="button" id="rotateRightBtn" aria-label="Rotate guide clockwise" class="inline-flex items-center justify-center w-9 h-9 bg-light-surface-container-lowest text-light-on-surface border-2 border-ink rounded transition-colors duration-state-change hover:bg-light-surface-variant focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">rotate_right</span>
+          </button>
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" id="resetGuideBtn" aria-label="Reset guide" class="inline-flex items-center justify-center w-9 h-9 bg-light-surface-container-lowest text-light-on-surface border-2 border-ink rounded transition-colors duration-state-change hover:bg-light-surface-variant focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">restart_alt</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom AR Controls Dock -->
+    <footer class="bg-light-surface border-t-2 border-ink px-page-margin py-gutter-md flex flex-col gap-gutter-md">
+
+      <!-- Pan Shape Switcher -->
+      <div class="grid grid-cols-3 gap-gutter-sm" role="group" aria-label="Pan shape">
+        <button data-component-id="chip-filter-selected" data-component-type="chip" data-component-variant="filter" aria-pressed="true" type="button" data-shape="round" class="ar-shape-btn inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-light-primary text-light-on-primary border-2 border-ink rounded-full font-label text-label-md transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">circle</span>
+          <span data-design-text-token="label-md">Round</span>
+        </button>
+        <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" data-shape="square" class="ar-shape-btn inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-light-surface-container-lowest text-light-on-surface border-2 border-ink rounded-full font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">crop_square</span>
+          <span data-design-text-token="label-md">Square</span>
+        </button>
+        <button data-component-id="chip-filter" data-component-type="chip" data-component-variant="filter" aria-pressed="false" type="button" data-shape="oval" class="ar-shape-btn inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-light-surface-container-lowest text-light-on-surface border-2 border-ink rounded-full font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container">
+          <span class="material-symbols-outlined text-label-lg" aria-hidden="true">panorama_horizontal</span>
+          <span data-design-text-token="label-md">Oval</span>
+        </button>
+      </div>
+
+      <!-- Slice Stepper + Quick Count Pills -->
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <div role="group" aria-labelledby="ar-stepper-label" data-component-id="stepper-standard" data-component-type="stepper" data-component-variant="standard" class="inline-flex items-center gap-gutter-xs bg-light-surface-container-low border-2 border-ink rounded p-gutter-xs">
+          <span id="ar-stepper-label" data-design-text-token="label-md" class="sr-only font-label text-label-md">Slices</span>
+          <button type="button" id="arDecBtn" aria-label="Decrease slices" class="inline-flex items-center justify-center w-9 h-9 bg-light-surface-container-lowest text-light-on-surface border-2 border-ink rounded transition-colors duration-state-change ease-state-change hover:bg-light-surface-variant disabled:opacity-40 disabled:cursor-not-allowed">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">remove</span>
+          </button>
+          <input type="number" id="arSliceInput" inputmode="numeric" min="2" max="16" step="1" value="8" aria-label="Slices" class="w-10 text-center font-mono text-mono-lg tabular-nums bg-transparent border-0 p-0 text-light-on-surface focus:ring-0">
+          <button type="button" id="arIncBtn" aria-label="Increase slices" class="inline-flex items-center justify-center w-9 h-9 bg-light-surface-container-lowest text-light-on-surface border-2 border-ink rounded transition-colors duration-state-change ease-state-change hover:bg-light-surface-variant disabled:opacity-40 disabled:cursor-not-allowed">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-gutter-xs" aria-label="Quick slice counts">
+          <button type="button" data-count="4" class="ar-quick-count w-9 h-9 border-2 border-ink rounded font-mono text-mono-sm tabular-nums bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-variant transition-colors duration-state-change">4</button>
+          <button type="button" data-count="6" class="ar-quick-count w-9 h-9 border-2 border-ink rounded font-mono text-mono-sm tabular-nums bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-variant transition-colors duration-state-change">6</button>
+          <button type="button" data-count="8" class="ar-quick-count w-9 h-9 border-2 border-ink rounded font-mono text-mono-sm tabular-nums bg-light-primary text-light-on-primary transition-colors duration-state-change">8</button>
+          <button type="button" data-count="12" class="ar-quick-count w-9 h-9 border-2 border-ink rounded font-mono text-mono-sm tabular-nums bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-variant transition-colors duration-state-change">12</button>
+        </div>
+      </div>
+
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      var state = {
+        shape: 'round',
+        slices: 8,
+        rotation: 0,
+        flash: false
+      };
+
+      var svg = document.getElementById('ar-overlay-svg');
+      var metaEl = document.getElementById('ar-meta');
+      var statusLabel = document.getElementById('statusLabel');
+      var statusDot = document.getElementById('statusDot');
+      var sliceInput = document.getElementById('arSliceInput');
+      var decBtn = document.getElementById('arDecBtn');
+      var incBtn = document.getElementById('arIncBtn');
+      var shapeBtns = document.querySelectorAll('.ar-shape-btn');
+      var quickCountBtns = document.querySelectorAll('.ar-quick-count');
+      var rotateLeftBtn = document.getElementById('rotateLeftBtn');
+      var rotateRightBtn = document.getElementById('rotateRightBtn');
+      var resetGuideBtn = document.getElementById('resetGuideBtn');
+      var flashBtn = document.getElementById('flashBtn');
+      var flashIcon = document.getElementById('flashIcon');
+
+      function renderOverlay() {
+        var n = state.slices;
+        var cx = 130;
+        var cy = 130;
+        var markup = '<g transform="rotate(' + state.rotation + ' ' + cx + ' ' + cy + ')">';
+
+        if (state.shape === 'round') {
+          var r = 104;
+          markup += '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-dasharray="10 6" opacity="0.9" />';
+          markup += '<circle cx="' + cx + '" cy="' + cy + '" r="' + r + '" fill="none" stroke="#1F2937" stroke-width="2" stroke-dasharray="10 6" />';
+          for (var i = 0; i < n; i++) {
+            var angle = (i * 2 * Math.PI) / n - Math.PI / 2;
+            var x2 = cx + r * Math.cos(angle);
+            var y2 = cy + r * Math.sin(angle);
+            markup += '<line x1="' + cx + '" y1="' + cy + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.9" />';
+            markup += '<line x1="' + cx + '" y1="' + cy + '" x2="' + x2.toFixed(1) + '" y2="' + y2.toFixed(1) + '" stroke="#903F00" stroke-width="2.5" stroke-linecap="round" />';
+          }
+          markup += '<circle cx="' + cx + '" cy="' + cy + '" r="6" fill="#FFFFFF" stroke="#1F2937" stroke-width="2.5" />';
+          var deg = (360 / n).toFixed(360 % n === 0 ? 0 : 1);
+          metaEl.textContent = 'Round · ' + deg + '° per slice';
+        } else if (state.shape === 'square') {
+          var size = 192;
+          var x0 = cx - size / 2;
+          var y0 = cy - size / 2;
+          markup += '<rect x="' + x0 + '" y="' + y0 + '" width="' + size + '" height="' + size + '" rx="8" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-dasharray="10 6" opacity="0.9" />';
+          markup += '<rect x="' + x0 + '" y="' + y0 + '" width="' + size + '" height="' + size + '" rx="8" fill="none" stroke="#1F2937" stroke-width="2" stroke-dasharray="10 6" />';
+          var cols = Math.ceil(Math.sqrt(n));
+          var rows = Math.ceil(n / cols);
+          for (var c = 1; c < cols; c++) {
+            var lx = x0 + (size * c) / cols;
+            markup += '<line x1="' + lx.toFixed(1) + '" y1="' + y0 + '" x2="' + lx.toFixed(1) + '" y2="' + (y0 + size) + '" stroke="#FFFFFF" stroke-width="5" opacity="0.9" />';
+            markup += '<line x1="' + lx.toFixed(1) + '" y1="' + y0 + '" x2="' + lx.toFixed(1) + '" y2="' + (y0 + size) + '" stroke="#903F00" stroke-width="2.5" />';
+          }
+          for (var rIdx = 1; rIdx < rows; rIdx++) {
+            var ly = y0 + (size * rIdx) / rows;
+            markup += '<line x1="' + x0 + '" y1="' + ly.toFixed(1) + '" x2="' + (x0 + size) + '" y2="' + ly.toFixed(1) + '" stroke="#FFFFFF" stroke-width="5" opacity="0.9" />';
+            markup += '<line x1="' + x0 + '" y1="' + ly.toFixed(1) + '" x2="' + (x0 + size) + '" y2="' + ly.toFixed(1) + '" stroke="#903F00" stroke-width="2.5" />';
+          }
+          metaEl.textContent = 'Square · ' + cols + '×' + rows + ' grid';
+        } else {
+          var rx = 112;
+          var ry = 78;
+          markup += '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + rx + '" ry="' + ry + '" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-dasharray="10 6" opacity="0.9" />';
+          markup += '<ellipse cx="' + cx + '" cy="' + cy + '" rx="' + rx + '" ry="' + ry + '" fill="none" stroke="#1F2937" stroke-width="2" stroke-dasharray="10 6" />';
+          for (var j = 0; j < n; j++) {
+            var a = (j * 2 * Math.PI) / n - Math.PI / 2;
+            var ex = cx + rx * Math.cos(a);
+            var ey = cy + ry * Math.sin(a);
+            markup += '<line x1="' + cx + '" y1="' + cy + '" x2="' + ex.toFixed(1) + '" y2="' + ey.toFixed(1) + '" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" opacity="0.9" />';
+            markup += '<line x1="' + cx + '" y1="' + cy + '" x2="' + ex.toFixed(1) + '" y2="' + ey.toFixed(1) + '" stroke="#903F00" stroke-width="2.5" stroke-linecap="round" />';
+          }
+          markup += '<circle cx="' + cx + '" cy="' + cy + '" r="6" fill="#FFFFFF" stroke="#1F2937" stroke-width="2.5" />';
+          var ovalDeg = (360 / n).toFixed(360 % n === 0 ? 0 : 1);
+          metaEl.textContent = 'Oval · ' + ovalDeg + '° per slice';
+        }
+
+        markup += '</g>';
+        svg.innerHTML = markup;
+
+        var unit = state.shape === 'square' ? 'squares' : 'slices';
+        statusLabel.textContent = 'Aligned · ' + n + ' ' + unit;
+        statusDot.className = 'w-2.5 h-2.5 rounded-full bg-light-primary border border-ink';
+
+        sliceInput.value = n;
+        decBtn.disabled = n <= 2;
+        incBtn.disabled = n >= 16;
+
+        shapeBtns.forEach(function (btn) {
+          var active = btn.getAttribute('data-shape') === state.shape;
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          btn.className = active
+            ? 'ar-shape-btn inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-light-primary text-light-on-primary border-2 border-ink rounded-full font-label text-label-md transition-colors duration-state-change ease-state-change'
+            : 'ar-shape-btn inline-flex items-center justify-center gap-gutter-xs px-gutter-sm py-gutter-xs bg-light-surface-container-lowest text-light-on-surface border-2 border-ink rounded-full font-label text-label-md transition-colors duration-state-change ease-state-change hover:bg-light-surface-container';
+        });
+
+        quickCountBtns.forEach(function (btn) {
+          var count = parseInt(btn.getAttribute('data-count'), 10);
+          var active = count === n;
+          btn.className = active
+            ? 'ar-quick-count w-9 h-9 border-2 border-ink rounded font-mono text-mono-sm tabular-nums bg-light-primary text-light-on-primary transition-colors duration-state-change'
+            : 'ar-quick-count w-9 h-9 border-2 border-ink rounded font-mono text-mono-sm tabular-nums bg-light-surface-container-lowest text-light-on-surface hover:bg-light-surface-variant transition-colors duration-state-change';
+        });
+      }
+
+      shapeBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.shape = btn.getAttribute('data-shape');
+          renderOverlay();
+        });
+      });
+
+      quickCountBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          state.slices = parseInt(btn.getAttribute('data-count'), 10);
+          renderOverlay();
+        });
+      });
+
+      decBtn.addEventListener('click', function () {
+        if (state.slices > 2) {
+          state.slices -= 1;
+          renderOverlay();
+        }
+      });
+
+      incBtn.addEventListener('click', function () {
+        if (state.slices < 16) {
+          state.slices += 1;
+          renderOverlay();
+        }
+      });
+
+      sliceInput.addEventListener('change', function () {
+        var val = parseInt(sliceInput.value, 10);
+        if (isNaN(val) || val < 2) val = 2;
+        if (val > 16) val = 16;
+        state.slices = val;
+        renderOverlay();
+      });
+
+      rotateLeftBtn.addEventListener('click', function () {
+        state.rotation -= 15;
+        renderOverlay();
+      });
+
+      rotateRightBtn.addEventListener('click', function () {
+        state.rotation += 15;
+        renderOverlay();
+      });
+
+      resetGuideBtn.addEventListener('click', function () {
+        state.shape = 'round';
+        state.slices = 8;
+        state.rotation = 0;
+        renderOverlay();
+      });
+
+      flashBtn.addEventListener('click', function () {
+        state.flash = !state.flash;
+        flashBtn.setAttribute('aria-pressed', state.flash ? 'true' : 'false');
+        flashIcon.textContent = state.flash ? 'flashlight_on' : 'flashlight_off';
+      });
+
+      renderOverlay();
+    })();
+  </script>
+
+
+</body></html>

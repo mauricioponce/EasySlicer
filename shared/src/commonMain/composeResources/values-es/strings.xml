@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- slicer: cabecera -->
+    <string name="slicer_title">Easy Slicer</string>
+    <string name="slicer_subtitle_radial">%1$s · %2$s° por porción</string>
+    <string name="slicer_subtitle_grid">%1$s · cuadrícula %2$d×%3$d</string>
+    <string name="slicer_flash_toggle_cd">Alternar linterna</string>
+
+    <!-- slicer: formas -->
+    <string name="slicer_shape_round">Redonda</string>
+    <string name="slicer_shape_square">Cuadrada</string>
+    <string name="slicer_shape_oval">Ovalada</string>
+    <string name="slicer_shape_group_cd">Forma de la base</string>
+
+    <!-- slicer: visor -->
+    <string name="slicer_viewfinder_cd">Visor de cámara en vivo</string>
+    <string name="slicer_overlay_cd">Guía de corte en partes iguales</string>
+    <string name="slicer_status_slices">Alineado · %1$d porciones</string>
+    <string name="slicer_status_squares">Alineado · %1$d cuadros</string>
+    <string name="slicer_rotate_left_cd">Girar la guía en sentido antihorario</string>
+    <string name="slicer_rotate_right_cd">Girar la guía en sentido horario</string>
+    <string name="slicer_reset_cd">Reiniciar la guía</string>
+    <string name="slicer_camera_placeholder">La vista previa de la cámara no está disponible en esta plataforma</string>
+    <string name="slicer_camera_error">No se pudo iniciar la cámara</string>
+
+    <!-- slicer: porciones -->
+    <string name="slicer_slices_cd">Porciones</string>
+    <string name="slicer_decrease_cd">Disminuir porciones</string>
+    <string name="slicer_increase_cd">Aumentar porciones</string>
+    <string name="slicer_quick_counts_cd">Cantidades rápidas de porciones</string>
+
+    <!-- slicer: permiso de cámara -->
+    <string name="slicer_permission_waiting">Esperando el permiso de la cámara…</string>
+    <string name="slicer_permission_title">Se necesita acceso a la cámara</string>
+    <string name="slicer_permission_denied_body">Easy Slicer necesita la cámara para mostrar la guía sobre lo que estás enfocando.</string>
+    <string name="slicer_permission_blocked_body">El acceso a la cámara está desactivado. Actívalo en los ajustes de la app para continuar.</string>
+    <string name="slicer_permission_retry">Reintentar</string>
+    <string name="slicer_permission_settings">Abrir ajustes</string>
+    <!-- slicer: estilo de línea -->
+    <string name="slicer_line_width_cd">Grosor de línea</string>
+    <string name="slicer_line_width_thin">Línea delgada</string>
+    <string name="slicer_line_width_medium">Línea media</string>
+    <string name="slicer_line_width_thick">Línea gruesa</string>
+    <string name="slicer_line_color_cd">Color de línea</string>
+    <string name="slicer_line_color_dark">Línea oscura</string>
+    <string name="slicer_line_color_white">Línea blanca</string>
+    <string name="slicer_line_color_yellow">Línea amarilla</string>
+</resources>

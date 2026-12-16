@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- slicer: cabecera -->
+    <string name="slicer_title">Easy Slicer</string>
+    <string name="slicer_subtitle_radial">%1$s · %2$s° per slice</string>
+    <string name="slicer_subtitle_grid">%1$s · %2$d×%3$d grid</string>
+    <string name="slicer_flash_toggle_cd">Toggle flashlight</string>
+
+    <!-- slicer: formas -->
+    <string name="slicer_shape_round">Round</string>
+    <string name="slicer_shape_square">Square</string>
+    <string name="slicer_shape_oval">Oval</string>
+    <string name="slicer_shape_group_cd">Pan shape</string>
+
+    <!-- slicer: visor -->
+    <string name="slicer_viewfinder_cd">Live AR camera viewfinder</string>
+    <string name="slicer_overlay_cd">AR equal slice guide overlay</string>
+    <string name="slicer_status_slices">Aligned · %1$d slices</string>
+    <string name="slicer_status_squares">Aligned · %1$d squares</string>
+    <string name="slicer_rotate_left_cd">Rotate guide counter-clockwise</string>
+    <string name="slicer_rotate_right_cd">Rotate guide clockwise</string>
+    <string name="slicer_reset_cd">Reset guide</string>
+    <string name="slicer_camera_placeholder">Camera preview is not available on this platform</string>
+    <string name="slicer_camera_error">The camera could not be started</string>
+
+    <!-- slicer: porciones -->
+    <string name="slicer_slices_cd">Slices</string>
+    <string name="slicer_decrease_cd">Decrease slices</string>
+    <string name="slicer_increase_cd">Increase slices</string>
+    <string name="slicer_quick_counts_cd">Quick slice counts</string>
+
+    <!-- slicer: permiso de cámara -->
+    <string name="slicer_permission_waiting">Waiting for camera permission…</string>
+    <string name="slicer_permission_title">Camera access needed</string>
+    <string name="slicer_permission_denied_body">Easy Slicer needs the camera to show the guide over what you are focusing on.</string>
+    <string name="slicer_permission_blocked_body">Camera access is turned off. Enable it in the app settings to continue.</string>
+    <string name="slicer_permission_retry">Try again</string>
+    <string name="slicer_permission_settings">Open settings</string>
+    <!-- slicer: estilo de línea -->
+    <string name="slicer_line_width_cd">Line width</string>
+    <string name="slicer_line_width_thin">Thin line</string>
+    <string name="slicer_line_width_medium">Medium line</string>
+    <string name="slicer_line_width_thick">Thick line</string>
+    <string name="slicer_line_color_cd">Line color</string>
+    <string name="slicer_line_color_dark">Dark line</string>
+    <string name="slicer_line_color_white">White line</string>
+    <string name="slicer_line_color_yellow">Yellow line</string>
+</resources>
