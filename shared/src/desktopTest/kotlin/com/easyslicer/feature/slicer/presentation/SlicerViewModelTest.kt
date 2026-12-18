@@ -101,6 +101,9 @@ class SlicerViewModelTest {
         assertEquals(GuideSummary.Grid(3, 3), vm.state.value.summary)
         vm.onIntent(SlicerIntent.SelectShape(GuideShape.Oval))
         assertTrue(vm.state.value.geometry.outline is Outline.Ellipse)
+        vm.onIntent(SlicerIntent.SelectShape(GuideShape.Triangle))
+        assertTrue(vm.state.value.geometry.outline is Outline.Triangle)
+        assertEquals(GuideSummary.Equal(GuideShape.Triangle, 8), vm.state.value.summary)
     }
 
     @Test

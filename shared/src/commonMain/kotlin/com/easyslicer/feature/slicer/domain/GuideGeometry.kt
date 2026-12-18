@@ -2,7 +2,9 @@ package com.easyslicer.feature.slicer.domain
 
 import kotlin.math.PI
 import kotlin.math.cos
+import kotlin.math.hypot
 import kotlin.math.sin
+import kotlin.math.sqrt
 
 /** Punto en coordenadas normalizadas del cuadrado unidad (0..1 en ambos ejes). */
 data class GuidePoint(val x: Float, val y: Float)
@@ -14,6 +16,7 @@ data class GuideSegment(val start: GuidePoint, val end: GuidePoint)
 sealed interface Outline {
     data class Circle(val center: GuidePoint, val radius: Float) : Outline
     data class Ellipse(val center: GuidePoint, val radiusX: Float, val radiusY: Float) : Outline
+    data class Triangle(val top: GuidePoint, val bottomRight: GuidePoint, val bottomLeft: GuidePoint) : Outline
     data class RoundedSquare(val topLeft: GuidePoint, val side: Float, val cornerRadius: Float) : Outline
 }
 
@@ -42,6 +45,7 @@ class BuildGuideGeometry {
             Outline.Ellipse(CENTER, OVAL_RADIUS_X, OVAL_RADIUS_Y)
         }
         GuideShape.Square -> square(slices)
+        GuideShape.Triangle -> triangle(slices)
     }
 
     private fun radial(
@@ -82,6 +86,36 @@ class BuildGuideGeometry {
         )
     }
 
+    /**
+     * Triángulo equilátero con el centroide en el centro. Como el centroide equidista de los tres
+     * lados, los cortes del centroide a puntos equiespaciados sobre el perímetro dan porciones de
+     * igual área. El primer corte va al vértice superior y avanza en sentido horario.
+     */
+    private fun triangle(slices: Int): GuideGeometry {
+        val top = GuidePoint(CENTER.x, CENTER.y - TRIANGLE_RADIUS)
+        val bottomRight = GuidePoint(
+            CENTER.x + TRIANGLE_RADIUS * (sqrt(3.0) / 2).toFloat(),
+            CENTER.y + TRIANGLE_RADIUS / 2,
+        )
+        val bottomLeft = GuidePoint(2 * CENTER.x - bottomRight.x, bottomRight.y)
+        val vertices = listOf(top, bottomRight, bottomLeft)
+        val edges = vertices.indices.map { vertices[it] to vertices[(it + 1) % vertices.size] }
+        val lengths = edges.map { (a, b) -> hypot(b.x - a.x, b.y - a.y) }
+        val perimeter = lengths.sum()
+        val cuts = List(slices) { index ->
+            var remaining = perimeter * index / slices
+            var edge = 0
+            while (edge < edges.lastIndex && remaining >= lengths[edge]) {
+                remaining -= lengths[edge]
+                edge++
+            }
+            val (a, b) = edges[edge]
+            val t = remaining / lengths[edge]
+            GuideSegment(CENTER, GuidePoint(a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t))
+        }
+        return GuideGeometry(Outline.Triangle(top, bottomRight, bottomLeft), cuts, showCenterMark = true)
+    }
+
     private companion object {
         const val VIEW_BOX = 260f
         val CENTER = GuidePoint(0.5f, 0.5f)
@@ -89,6 +123,8 @@ class BuildGuideGeometry {
         const val OVAL_RADIUS_X = 112f / VIEW_BOX
         const val OVAL_RADIUS_Y = 78f / VIEW_BOX
         const val SQUARE_SIDE = 192f / VIEW_BOX
+        /** Radio circunscrito del triángulo equilátero (lado ≈ 208). */
+        const val TRIANGLE_RADIUS = 120f / VIEW_BOX
         const val SQUARE_CORNER = 8f / VIEW_BOX
     }
 }

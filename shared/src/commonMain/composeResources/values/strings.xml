@@ -3,12 +3,14 @@
     <!-- slicer: cabecera -->
     <string name="slicer_title">Easy Slicer</string>
     <string name="slicer_subtitle_radial">%1$s · %2$s° per slice</string>
+    <string name="slicer_subtitle_equal">%1$s · %2$d equal parts</string>
     <string name="slicer_subtitle_grid">%1$s · %2$d×%3$d grid</string>
     <string name="slicer_flash_toggle_cd">Toggle flashlight</string>
 
     <!-- slicer: formas -->
     <string name="slicer_shape_round">Round</string>
     <string name="slicer_shape_square">Square</string>
+    <string name="slicer_shape_triangle">Triangle</string>
     <string name="slicer_shape_oval">Oval</string>
     <string name="slicer_shape_group_cd">Pan shape</string>
 

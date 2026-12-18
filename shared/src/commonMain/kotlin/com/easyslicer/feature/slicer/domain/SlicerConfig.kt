@@ -1,7 +1,7 @@
 package com.easyslicer.feature.slicer.domain
 
 /** Forma de la guía que se superpone a la cámara. */
-enum class GuideShape { Round, Square, Oval }
+enum class GuideShape { Round, Triangle, Oval, Square }
 
 /** Grosor de las líneas segmentadas de la guía. [Thin] es el original. */
 enum class LineWidth { Thin, Medium, Thick }

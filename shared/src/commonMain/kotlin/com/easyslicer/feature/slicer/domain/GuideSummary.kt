@@ -8,6 +8,9 @@ sealed interface GuideSummary {
     /** Guía radial (Round u Oval): cada porción abarca [degreesPerSlice] grados. */
     data class Radial(val shape: GuideShape, val degreesPerSlice: Double) : GuideSummary
 
+    /** Guía en [slices] porciones de igual área (Triangle). */
+    data class Equal(val shape: GuideShape, val slices: Int) : GuideSummary
+
     /** Guía en cuadrícula (Square) de [columns] × [rows]. */
     data class Grid(val columns: Int, val rows: Int) : GuideSummary
 }
@@ -16,6 +19,7 @@ sealed interface GuideSummary {
 class DescribeGuide {
     operator fun invoke(shape: GuideShape, slices: Int): GuideSummary = when (shape) {
         GuideShape.Round, GuideShape.Oval -> GuideSummary.Radial(shape, FULL_TURN_DEGREES / slices)
+        GuideShape.Triangle -> GuideSummary.Equal(shape, slices)
         GuideShape.Square -> {
             val (columns, rows) = gridFor(slices)
             GuideSummary.Grid(columns, rows)

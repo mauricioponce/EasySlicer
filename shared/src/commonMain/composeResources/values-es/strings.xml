@@ -3,12 +3,14 @@
     <!-- slicer: cabecera -->
     <string name="slicer_title">Easy Slicer</string>
     <string name="slicer_subtitle_radial">%1$s · %2$s° por porción</string>
+    <string name="slicer_subtitle_equal">%1$s · %2$d porciones iguales</string>
     <string name="slicer_subtitle_grid">%1$s · cuadrícula %2$d×%3$d</string>
     <string name="slicer_flash_toggle_cd">Alternar linterna</string>
 
     <!-- slicer: formas -->
     <string name="slicer_shape_round">Redonda</string>
     <string name="slicer_shape_square">Cuadrada</string>
+    <string name="slicer_shape_triangle">Triangular</string>
     <string name="slicer_shape_oval">Ovalada</string>
     <string name="slicer_shape_group_cd">Forma de la base</string>
 
