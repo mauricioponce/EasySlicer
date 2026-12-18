@@ -10,8 +10,9 @@ Diseño de referencia: `design/ar_camera.html`.
 
 ## Funciones
 
-- **Forma de la guía:** redonda, ovalada o cuadrada. Las dos primeras se dividen en radios desde
-  el centro. La cuadrada se divide en una cuadrícula.
+- **Forma de la guía:** redonda, triangular, ovalada o cuadrada. Redonda y ovalada se dividen en radios desde
+  el centro. La triangular (equilátera) se divide en porciones de igual área con cortes desde el
+  centro. La cuadrada se divide en una cuadrícula.
 - **Número de porciones:** de 2 a 16, con botones −/+, campo numérico y atajos 3, 5, 7 y 13.
   El valor siempre se ajusta a ese rango.
 - **Rotación:** giro de la guía en pasos de ±15°.

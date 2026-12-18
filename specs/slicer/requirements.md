@@ -46,11 +46,14 @@ La guía no analiza la imagen: es solo una referencia visual.
   primer radio apunta hacia arriba. Marca central visible.
 - **AC-8** — Oval: igual que Round sobre una elipse (más ancha que alta); los radios terminan en
   la elipse.
+- **AC-9b** — Triangle: triángulo equilátero discontinuo con N cortes desde el centro hasta puntos
+  equiespaciados del perímetro (porciones de igual área); el primero apunta al vértice superior.
+  Marca central visible.
 - **AC-9** — Square: cuadrado discontinuo con cuadrícula de `cols = ceil(√N)` columnas y
   `rows = ceil(N / cols)` filas; se dibujan `cols−1` líneas verticales y `rows−1` horizontales.
   Sin marca central.
 - **AC-10** — Subtítulo: Round/Oval → "<Forma> · <g>° per slice" donde g = 360/N sin decimales si
-  360 es divisible por N y con un decimal si no. Square → "Square · C×R grid".
+  360 es divisible por N y con un decimal si no. Triangle → "Triangle · N equal parts". Square → "Square · C×R grid".
 
 ### Interacción
 - **AC-11** — Cambiar la forma conserva N y la rotación.

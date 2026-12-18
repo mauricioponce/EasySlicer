@@ -10,7 +10,8 @@ Reference design: `design/ar_camera.html`.
 
 ## Features
 
-- **Guide shape:** round, oval or square. Round and oval are split into radii from the center.
+- **Guide shape:** round, triangle, oval or square. Round and oval are split into radii from the center.
+  Triangle (equilateral) is split into equal-area parts with cuts from the center.
   Square is split into a grid.
 - **Number of slices:** 2 to 16, with −/+ buttons, a numeric field and quick picks 3, 5, 7 and 13.
   The value is always clamped to that range.

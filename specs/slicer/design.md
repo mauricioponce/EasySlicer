@@ -14,7 +14,7 @@ feature/slicer/
 
 ## Dominio
 ```kotlin
-enum class GuideShape { Round, Square, Oval }
+enum class GuideShape { Round, Triangle, Oval, Square }
 
 data class SlicerConfig(
     val shape: GuideShape = Round,
@@ -32,14 +32,17 @@ Use cases (una operación pública cada uno, `operator fun invoke`):
 
 ### Geometría normalizada (cuadrado unidad, derivada del viewBox 260 del HTML)
 - Centro (0.5, 0.5). Round: radio 104/260 = 0.4. Oval: rx 112/260, ry 78/260.
+  Triangle: equilátero con centroide en el centro, radio circunscrito 120/260.
   Square: lado 192/260, esquinas redondeadas 8/260.
 - `GuideGeometry(outline: Outline, cuts: List<Segment>, showCenterMark: Boolean)`;
-  `Outline` = `Circle | Ellipse | RoundedSquare`.
+  `Outline` = `Circle | Ellipse | Triangle | RoundedSquare`.
 - Radial: `angle_i = i·2π/N − π/2`; extremo = centro + (rx·cos, ry·sin).
+- Triangle: N cortes del centro a puntos equiespaciados sobre el perímetro (porciones de igual
+  área); el primero va al vértice superior, en sentido horario.
 - Cuadrícula: `cols = menor c tal que c·c ≥ N` (aritmética entera), `rows = ceil(N/cols)`.
 
 ### Resumen (`GuideSummary`)
-`Radial(shape, degreesPerSlice: Double)` | `Grid(cols, rows)`. La presentación lo convierte a texto.
+`Radial(shape, degreesPerSlice: Double)` | `Equal(shape, slices)` | `Grid(cols, rows)`. La presentación lo convierte a texto.
 
 ## Presentación (MVI)
 ```kotlin

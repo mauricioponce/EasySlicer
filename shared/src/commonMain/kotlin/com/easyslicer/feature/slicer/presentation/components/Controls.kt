@@ -32,6 +32,7 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -66,6 +67,7 @@ import com.easyslicer.resources.slicer_line_width_thin
 import com.easyslicer.resources.slicer_quick_counts_cd
 import com.easyslicer.resources.slicer_shape_group_cd
 import com.easyslicer.resources.slicer_shape_oval
+import com.easyslicer.resources.slicer_shape_triangle
 import com.easyslicer.resources.slicer_shape_round
 import com.easyslicer.resources.slicer_shape_square
 import com.easyslicer.resources.slicer_slices_cd
@@ -109,7 +111,7 @@ internal fun IconSquareButton(
     }
 }
 
-/** Selector de forma: tres chips (Round, Square, Oval) en una fila. */
+/** Selector de forma: cuatro chips (Round, Triangle, Oval, Square) en una fila. */
 @Composable
 internal fun ShapeSelector(
     selected: GuideShape,
@@ -184,6 +186,16 @@ private fun ShapeGlyph(shape: GuideShape, color: Color) {
                 size = Size(size.width - 2 * inset, size.height * 0.6f),
                 style = stroke,
             )
+            GuideShape.Triangle -> drawPath(
+                Path().apply {
+                    moveTo(size.width / 2, inset + 1.dp.toPx())
+                    lineTo(size.width - inset, size.height - inset - 1.dp.toPx())
+                    lineTo(inset, size.height - inset - 1.dp.toPx())
+                    close()
+                },
+                color,
+                style = stroke,
+            )
         }
     }
 }
@@ -192,6 +204,7 @@ private fun GuideShape.label(): StringResource = when (this) {
     GuideShape.Round -> Res.string.slicer_shape_round
     GuideShape.Square -> Res.string.slicer_shape_square
     GuideShape.Oval -> Res.string.slicer_shape_oval
+    GuideShape.Triangle -> Res.string.slicer_shape_triangle
 }
 
 /**

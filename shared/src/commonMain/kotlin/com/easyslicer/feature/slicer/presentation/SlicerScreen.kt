@@ -37,8 +37,10 @@ import com.easyslicer.feature.slicer.presentation.components.Viewfinder
 import com.easyslicer.resources.Res
 import com.easyslicer.resources.slicer_flash_toggle_cd
 import com.easyslicer.resources.slicer_shape_oval
+import com.easyslicer.resources.slicer_shape_triangle
 import com.easyslicer.resources.slicer_shape_round
 import com.easyslicer.resources.slicer_shape_square
+import com.easyslicer.resources.slicer_subtitle_equal
 import com.easyslicer.resources.slicer_subtitle_grid
 import com.easyslicer.resources.slicer_subtitle_radial
 import com.easyslicer.resources.slicer_title
@@ -177,6 +179,11 @@ private fun subtitle(summary: GuideSummary): String = when (summary) {
             },
         ),
         formatDegrees(summary.degreesPerSlice),
+    )
+    is GuideSummary.Equal -> stringResource(
+        Res.string.slicer_subtitle_equal,
+        stringResource(Res.string.slicer_shape_triangle),
+        summary.slices,
     )
     is GuideSummary.Grid -> stringResource(
         Res.string.slicer_subtitle_grid,

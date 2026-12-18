@@ -8,6 +8,7 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
@@ -78,6 +79,16 @@ private fun DrawScope.drawOutline(outline: Outline, style: Stroke, ink: Color) {
             val c = outline.center.px(side)
             val topLeft = Offset(c.x - outline.radiusX * side, c.y - outline.radiusY * side)
             drawOval(ink, topLeft, Size(outline.radiusX * 2 * side, outline.radiusY * 2 * side), style = style)
+        }
+        is Outline.Triangle -> {
+            val path = Path().apply {
+                val top = outline.top.px(side)
+                moveTo(top.x, top.y)
+                outline.bottomRight.px(side).let { lineTo(it.x, it.y) }
+                outline.bottomLeft.px(side).let { lineTo(it.x, it.y) }
+                close()
+            }
+            drawPath(path, ink, style = style)
         }
         is Outline.RoundedSquare -> {
             val squareSize = Size(outline.side * side, outline.side * side)

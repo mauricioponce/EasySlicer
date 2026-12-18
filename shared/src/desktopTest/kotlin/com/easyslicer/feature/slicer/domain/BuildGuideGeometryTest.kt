@@ -60,6 +60,60 @@ class BuildGuideGeometryTest {
     }
 
     @Test
+    @DisplayName("Triangle: equilátero con el vértice arriba y marca central")
+    fun triangleOutline() {
+        val geometry = build(GuideShape.Triangle, 6)
+        val outline = geometry.outline as Outline.Triangle
+        assertClose(0.5, outline.top.x)
+        assertClose(0.5 - 120.0 / 260.0, outline.top.y)
+        assertClose(outline.bottomRight.y.toDouble(), outline.bottomLeft.y)
+        fun dist(a: GuidePoint, b: GuidePoint) = kotlin.math.hypot((a.x - b.x).toDouble(), (a.y - b.y).toDouble())
+        val side = dist(outline.top, outline.bottomRight)
+        assertClose(side, dist(outline.bottomRight, outline.bottomLeft).toFloat())
+        assertClose(side, dist(outline.bottomLeft, outline.top).toFloat())
+        assertTrue(geometry.showCenterMark)
+    }
+
+    @ParameterizedTest(name = "{0} porciones -> {0} cortes")
+    @ValueSource(ints = [2, 3, 7, 8, 12, 16])
+    @DisplayName("Triangle: N cortes desde el centro, el primero al vértice superior")
+    fun triangleCuts(slices: Int) {
+        val geometry = build(GuideShape.Triangle, slices)
+        val outline = geometry.outline as Outline.Triangle
+        assertEquals(slices, geometry.cuts.size)
+        geometry.cuts.forEach { assertEquals(GuidePoint(0.5f, 0.5f), it.start) }
+        assertClose(outline.top.x.toDouble(), geometry.cuts[0].end.x)
+        assertClose(outline.top.y.toDouble(), geometry.cuts[0].end.y)
+    }
+
+    @Test
+    @DisplayName("Triangle: las porciones tienen igual área")
+    fun triangleEqualAreas() {
+        val geometry = build(GuideShape.Triangle, 7)
+        val outline = geometry.outline as Outline.Triangle
+        val vertices = listOf(outline.top, outline.bottomRight, outline.bottomLeft)
+        val ends = geometry.cuts.map { it.end }
+        fun perimeterPosition(p: GuidePoint): Double {
+            var offset = 0.0
+            for (i in vertices.indices) {
+                val a = vertices[i]
+                val b = vertices[(i + 1) % 3]
+                val len = kotlin.math.hypot((b.x - a.x).toDouble(), (b.y - a.y).toDouble())
+                val cross = (b.x - a.x) * (p.y - a.y) - (b.y - a.y) * (p.x - a.x)
+                val dot = (p.x - a.x) * (b.x - a.x) + (p.y - a.y) * (b.y - a.y)
+                if (kotlin.math.abs(cross / len) < 1e-4 && dot >= -1e-6 && dot / len <= len + 1e-6) {
+                    return offset + dot / len
+                }
+                offset += len
+            }
+            error("el corte no termina sobre el perímetro: $p")
+        }
+        val positions = ends.map(::perimeterPosition)
+        val step = positions[1] - positions[0]
+        positions.zipWithNext().forEach { (a, b) -> assertTrue(abs((b - a) - step) < 1e-4) }
+    }
+
+    @Test
     @DisplayName("Oval: elipse más ancha que alta y radios terminando sobre ella")
     fun ovalOutline() {
         val geometry = build(GuideShape.Oval, 6)
